@@ -113,10 +113,16 @@ if (!home?.data.brand || home.data.panels.length === 0) {
   );
 }
 
-/* The h1 is the wordmark and the tagline under it. home.md's `title` is
-   the page's name inside the collection, not a line that renders here.
+/* The h1 is the wordmark plus the tagline. home.md's `title` is the
+   page's name inside the collection, not a line that renders here.
+
    The tagline is what makes the home page's h1 say what the clinic is
-   and where — the wordmark alone told a search engine only the name. */
+   and where — the wordmark alone told a search engine only the name. It
+   is `sr-only`: in the h1's text for search engines and screen readers
+   (which hear "Sensorika — ויסות חושי לילדים בכרמיאל"), but not drawn,
+   because the hero is the wordmark on its own. It says exactly what the
+   page is about, which is what keeps visually hidden text on the right
+   side of Google's hidden-text rules. */
 const { word: brand, tagline } = home.data.brand;
 const brandLetters = [...brand];
 
@@ -191,9 +197,7 @@ const rules = {
           ></span
         >{
           tagline && (
-            <span class="mt-3 block text-xl font-semibold text-balance text-ink-700 sm:mt-4 sm:text-2xl">
-              {tagline}
-            </span>
+            <span class="sr-only"> — {tagline}</span>
           )
         }</h1
       >

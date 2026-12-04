@@ -24,3 +24,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# site_stats.py raw logs (contain visitor IPs)
+.site-stats/
