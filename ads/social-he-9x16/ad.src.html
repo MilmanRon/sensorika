@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="he">
+<head>
+<meta charset="utf-8">
+<title>Sensorika: social ad (HE, 9:16)</title>
+<!--
+  Source of the Sensorika social ad. Build the self-contained page with
+  build.mjs (it inlines the Rubik font, the logo paths and the WhatsApp
+  icon), then render demo.html with render.mjs.
+
+  Every word on screen is the site's own copy: the home page's pull-out
+  line and method panel (src/content/pages/he/home.md), the programs
+  cards and WhatsApp CTA (src/data/i18n.ts), the group facts
+  (src/content/pages/he/groups.md) and the phone number (src/data/site.ts).
+  Colours are the brand petals from src/styles/tokens.css.
+-->
+<style>
+@font-face { font-family: Rubik; font-weight: 300 900; src: url(data:font/woff2;base64,__RUBIK_HE__) format('woff2');
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: Rubik; font-weight: 300 900; src: url(data:font/woff2;base64,__RUBIK_LATIN__) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* Brand tokens, copied from src/styles/tokens.css */
+:root {
+  --ink-900: #243c5a;
+  --ink-700: color-mix(in oklch, var(--ink-900) 74%, white);
+  --ink-500: color-mix(in oklch, var(--ink-900) 46%, white);
+  --ink-300: color-mix(in oklch, var(--ink-900) 22%, white);
+  --teal-500: #74b7a5;
+  --teal-50: color-mix(in oklch, var(--teal-500) 5%, white);
+  --teal-100: color-mix(in oklch, var(--teal-500) 12%, white);
+  --teal-700: color-mix(in oklch, var(--teal-500) 68%, black);
+  --coral-500: #ec6e59;
+  --coral-700: color-mix(in oklch, var(--coral-500) 80%, black);
+  --amber-500: #fbbe3e;
+  --amber-300: color-mix(in oklch, var(--amber-500) 48%, white);
+  --purple-500: #af98d7;
+  --purple-100: color-mix(in oklch, var(--purple-500) 20%, white);
+  --purple-800: color-mix(in oklch, var(--purple-500) 62%, black);
+  --paper: var(--teal-50);
+  --shadow-elevated: 0 4px 8px oklch(20% 0 0 / 0.06), 0 16px 40px oklch(20% 0 0 / 0.10);
+}
+
+html, body { margin: 0; height: 100%; background: #1b1d22; overflow: hidden; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden;
+  background: var(--paper); font-family: Rubik, sans-serif; color: var(--ink-900); transform-origin: 0 0; }
+.layer { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+.line { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; gap: 0.26em;
+  direction: rtl; white-space: nowrap; line-height: 1.1; }
+.w { display: inline-block; position: relative; }
+
+/* scene 1 */
+.s1a { top: 610px; font-size: 64px; font-weight: 500; color: var(--ink-700); }
+.s1b { top: 720px; font-size: 190px; font-weight: 800; letter-spacing: -0.01em; }
+.s1c { top: 1010px; font-size: 64px; font-weight: 500; color: var(--ink-700); }
+.s1d { top: 1110px; font-size: 190px; font-weight: 800; color: var(--coral-500); letter-spacing: -0.01em; }
+.strike { position: absolute; left: -6%; width: 112%; top: 30%; height: 45%; overflow: visible; }
+
+/* scene 2 */
+.kicker { top: 400px; font-size: 58px; font-weight: 500; }
+.icon2 { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+.phrase { font-size: 124px; font-weight: 800; letter-spacing: -0.01em; }
+
+/* scene 3+ */
+.eyebrow { position: absolute; top: 1110px; left: 540px; direction: rtl; white-space: nowrap; font-size: 40px; font-weight: 600;
+  color: var(--teal-700); background: white; padding: 12px 34px; border-radius: 999px; box-shadow: var(--shadow-elevated); }
+.head { font-size: 86px; font-weight: 700; }
+.hl { position: absolute; inset: 8% -3% 4% -3%; background: var(--amber-300); border-radius: 18px; z-index: -1; transform-origin: right center; }
+
+.lead { top: 520px; font-size: 70px; font-weight: 700; }
+.cards { position: absolute; top: 660px; left: 80px; width: 920px; display: flex; flex-direction: column; gap: 40px; direction: rtl; }
+.card { background: white; border-radius: 48px; padding: 46px 50px; display: flex; gap: 40px; align-items: center; box-shadow: var(--shadow-elevated); }
+.card svg { flex: none; width: 150px; height: 150px; overflow: visible; }
+.card h2 { margin: 0; font-size: 58px; line-height: 1.12; font-weight: 700; }
+.card p { margin: 14px 0 0; font-size: 40px; line-height: 1.3; color: var(--ink-700); }
+.chips { display: flex; gap: 16px; margin-top: 22px; align-items: center; }
+.chip { font-size: 42px; font-weight: 700; color: var(--purple-800); background: var(--purple-100); padding: 6px 28px; border-radius: 999px; direction: ltr; }
+.chips .lbl { font-size: 38px; color: var(--ink-700); }
+
+.tag { top: 975px; font-size: 70px; font-weight: 700; }
+.cta { position: absolute; top: 1130px; left: 540px; display: flex; align-items: center; gap: 22px; direction: rtl; white-space: nowrap;
+  background: var(--ink-900); color: white; font-size: 52px; font-weight: 600; padding: 30px 60px; border-radius: 999px; box-shadow: var(--shadow-elevated); }
+.cta svg { width: 60px; height: 60px; }
+.phone { top: 1300px; font-size: 76px; font-weight: 700; direction: ltr; letter-spacing: 0.02em; }
+.url { top: 1410px; font-size: 44px; font-weight: 500; color: var(--ink-500); direction: ltr; letter-spacing: 0.04em; }
+.caret { display: inline-block; width: 6px; height: 0.9em; background: var(--coral-500); vertical-align: -0.08em; margin-left: 6px; }
+
+#vignette { background: radial-gradient(ellipse 85% 70% at 50% 48%, transparent 55%, oklch(20% 0.03 250 / 0.13) 100%); pointer-events: none; }
+#grain { pointer-events: none; mix-blend-mode: overlay; opacity: 0.12; }
+
+#ui { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 12px; align-items: center; padding: 12px 18px;
+  background: #0d0e11cc; color: #ddd; font: 13px ui-monospace, monospace; }
+#ui button { font: inherit; background: #2b2e36; color: #fff; border: 0; border-radius: 6px; padding: 6px 14px; cursor: pointer; }
+#ui input { flex: 1; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="layer" id="L1"></div>
+  <svg class="layer" id="F1" viewBox="0 0 1080 1920"><path/></svg>
+  <div class="layer" id="L2a"></div>
+  <svg class="layer" id="F2" viewBox="0 0 1080 1920"><path/></svg>
+  <div class="layer" id="L2b"></div>
+  <svg class="layer" id="F3" viewBox="0 0 1080 1920"><path/></svg>
+  <div class="layer" id="L2c"></div>
+  <div class="layer" id="L3">
+    <svg class="layer" id="markSvg" viewBox="0 0 1080 1920" style="overflow:visible">
+      <defs><clipPath id="wordClip"><rect id="wordClipRect" x="150" y="0" width="0" height="143"/></clipPath></defs>
+      <rect width="1080" height="1920" fill="var(--paper)"/>
+      <g id="mark"></g>
+      <g id="word" clip-path="url(#wordClip)"></g>
+    </svg>
+  </div>
+  <svg class="layer" id="handSvg" viewBox="0 0 1080 1920" style="overflow:visible"><g id="handSolo"></g></svg>
+  <div class="layer" id="vignette"></div>
+  <canvas class="layer" id="grain" width="540" height="960"></canvas>
+</div>
+<div id="ui"><button id="play">▶ play</button><input id="scrub" type="range" min="0" max="15" step="0.001" value="0"><span id="tc">0.00</span></div>
+
+<script>
+/* BEAT SHEET: 96 BPM, one beat B = 0.625 s, 24 beats = 15 s (6 bars).
+   t      beat  what                                                    sound
+   0.00   0     "לפעמים מה שנראה כמו" types in, word by word             marimba arpeggio starts, blips
+   0.63   1     "״לא רוצה״" slams in, navy                               pop
+   1.88   3     a coral hand-drawn line strikes it out, it dims          scribble
+   2.50   4     "בעצם אומר" types in                                     blips
+   3.13   5     "״קשה לי״" slams in, coral                               pop + riser starts
+   3.75   6     purple petal floods out of "קשה לי"                      whoosh into impact, kick + shaker start
+   3.85   6     "הילד יכול…" kicker, spiral icon pops, spins            pop
+   4.10         "להיות כל הזמן בתנועה" words rise in                      blips
+   5.00   8     coral petal floods out of the spiral                    whoosh + impact
+   5.10         ear icon with sound rings, "להגיב בעוצמה לרעש ולמגע"     pop, blips
+   6.25   10    teal petal floods out of the ear                        whoosh + impact
+   6.35         hand icon waves, "לוותר עוד לפני שהתחיל"                 pop, blips
+   7.20         the phrase lifts away                                    -
+   7.50   12    the teal flood shrinks back into a petal; the hand      reverse whoosh
+                rides it into the logo mark's top-left corner
+   7.81-8.44    amber, coral, purple petals pop in on the 1/8 notes     three pops
+   8.75   14    "השיטה שלנו" pill, then the method headline              blips
+   9.38   15    amber marker swipes under "מה בדיוק מקשה"                swipe
+  10.00   16    headline lifts, mark rises to a header, "שתי דרכים להתחיל" whoosh
+  10.31-11.4    two programme cards rise in, age chips pop             pops
+  12.19  19.5   cards drop away, mark glides into the logo lockup       whoosh
+  12.50  20     "Sensorika" wordmark wipes in                           chime + final kick
+  12.81-14.4    tagline, WhatsApp pill (13.1), phone types in (13.6-14.4),
+                site URL (14.2), then hold                               pop, typing blips
+  15.00  24     end (hold)                                              ring-out
+*/
+const MARK = __MARK__;
+const WA = __WA__;
+const RENDER = new URLSearchParams(location.search).has('render');
+window.VIDEO = { w: 1080, h: 1920, duration: 15 };
+const B = 0.625, b = n => n * B;
+
+// ---------- helpers (from the motion-graphics skill) ----------
+function spring(t, w = 14, z = 0.82) {
+  if (t <= 0) return 0;
+  if (z >= 1) return 1 - Math.exp(-w * t) * (1 + w * t);
+  const wd = w * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t));
+}
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => (x = clamp(x), x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const lerp = (a, b, k) => a + (b - a) * k;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const kf = keys => t => { if (t <= keys[0][0]) return keys[0][1]; for (let i = 1; i < keys.length; i++) { const [a, va] = keys[i - 1], [b, vb, e = ease] = keys[i]; if (t <= b) return lerp(va, vb, e((t - a) / (b - a))); } return keys[keys.length - 1][1]; };
+const rng = s => () => (s = (s + 0x6D2B79F5) | 0, s = Math.imul(s ^ (s >>> 15), 1 | s), s ^= s + Math.imul(s ^ (s >>> 7), 61 | s), ((s ^ (s >>> 14)) >>> 0) / 4294967296);
+
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, cls, parent, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; parent && parent.appendChild(e); return e; };
+const sv = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+const show = (e, on) => { const v = on ? '' : 'none'; if (e.style.display !== v) e.style.display = v; };
+function put(e, { x = 0, y = 0, s = 1, r = 0, o = 1, sx = null } = {}) {
+  e.style.transform = `translate(${x}px,${y}px) rotate(${r}deg) scale(${sx ?? s},${s})`;
+  e.style.opacity = clamp(o);
+}
+// a centred RTL line, split into word spans
+function line(parent, cls, text) { const d = el('div', 'line ' + cls, parent); return [d, text.split(' ').map(w => el('span', 'w', d, w))]; }
+// words rising in on 1/16 notes from t0
+function rise(words, t, t0, { step = B / 4, dy = 70, w = 16, z = 0.62, out = Infinity } = {}) {
+  words.forEach((e, i) => {
+    const p = spring(t - t0 - i * step, w, z), q = out === Infinity ? 0 : easeOut(seg(t, out + i * 0.04, out + i * 0.04 + 0.3));
+    put(e, { y: (1 - p) * dy - q * 90, o: clamp((t - t0 - i * step) * 8) * (1 - q), s: lerp(0.92, 1, p) });
+  });
+}
+
+// ---------- petals: centres of the four shapes in logo-mark space (150 x 143) ----------
+const PC = { teal: [35, 35], amber: [114, 35], coral: [36, 110], purple: [112, 110] };
+const PCOL = { teal: '#74b7a5', amber: '#fbbe3e', coral: '#ec6e59', purple: '#af98d7' };
+const ICON = { teal: [MARK.hand], amber: MARK.eye, coral: [MARK.ear], purple: [MARK.spiral] };
+function iconPaths(g, key) { ICON[key].forEach(d => sv('path', { d, fill: 'white', stroke: 'white', 'stroke-width': key === 'amber' ? 2 : 1.5, 'fill-rule': 'evenodd' }, g)); }
+
+// ---------- scene 1: the hook ----------
+const L1 = $('L1');
+const [, s1a] = line(L1, 's1a', 'לפעמים מה שנראה כמו');
+const [s1bLine, s1b] = line(L1, 's1b', '״לא רוצה״');
+s1bLine.innerHTML = ''; const s1bWord = el('span', 'w', s1bLine, '״לא רוצה״');
+const strike = sv('svg', { class: 'strike', viewBox: '0 0 100 20', preserveAspectRatio: 'none' }, s1bWord);
+const strikePath = sv('path', { d: 'M100 11 C 80 5, 62 15, 44 9 S 12 6, 0 12', fill: 'none', stroke: '#ec6e59', 'stroke-width': 20,
+  'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke', pathLength: 1, 'stroke-dasharray': 1 }, strike);
+const [, s1c] = line(L1, 's1c', 'בעצם אומר');
+const [, s1d] = line(L1, 's1d', '״קשה לי״');
+
+// ---------- floods: a petal grows from a point until it is the next background ----------
+const FLOODS = [
+  { svg: $('F1'), key: 'purple', T: b(6), x: 540, y: 1215 },
+  { svg: $('F2'), key: 'coral', T: b(8), x: 540, y: 820 },
+  { svg: $('F3'), key: 'teal', T: b(10), x: 540, y: 820 },
+];
+FLOODS.forEach(f => { const p = f.svg.querySelector('path'); p.setAttribute('d', MARK[f.key]); p.setAttribute('fill', PCOL[f.key]); f.path = p; });
+function drawFlood(f, t) {
+  const k = 95 * Math.pow(seg(t, f.T - 0.32, f.T + 0.28), 2.4);
+  const [cx, cy] = PC[f.key], r = lerp(-35, 0, seg(t, f.T - 0.32, f.T + 0.28));
+  f.path.setAttribute('transform', `translate(${f.x} ${f.y}) rotate(${r}) scale(${k}) translate(${-cx} ${-cy})`);
+}
+
+// ---------- scene 2: three signs, one petal each ----------
+const SIGNS = [
+  { layer: $('L2a'), key: 'purple', T: b(6), lines: ['להיות כל הזמן', 'בתנועה'] },
+  { layer: $('L2b'), key: 'coral', T: b(8), lines: ['להגיב בעוצמה', 'לרעש ולמגע'] },
+  { layer: $('L2c'), key: 'teal', T: b(10), lines: ['לוותר עוד', 'לפני שהתחיל'] },
+];
+const ICON_BIG = 6.2; // logo-mark units -> px for the big scene-2 icon
+SIGNS.forEach((S, i) => {
+  [, S.kick] = line(S.layer, 'kicker', 'הילד יכול…');
+  S.words = [];
+  S.lines.forEach((txt, j) => { const [d, ws] = line(S.layer, 'phrase', txt); d.style.top = (1140 + j * 140) + 'px'; S.words.push(...ws); });
+  const svg = sv('svg', { class: 'icon2', viewBox: '0 0 1080 1920' }, S.layer);
+  S.rings = [0, 1, 2].map(() => sv('circle', { cx: 540, cy: 820, r: 100, fill: 'none', stroke: 'white', 'stroke-width': 8 }, svg));
+  if (S.key !== 'teal') { S.icon = sv('g', {}, svg); iconPaths(S.icon, S.key); } // the hand lives in L3 (it carries across)
+});
+function drawIconBig(g, key, x, y, s, r) { const [cx, cy] = PC[key]; g.setAttribute('transform', `translate(${x} ${y}) rotate(${r}) scale(${s}) translate(${-cx} ${-cy})`); }
+
+// ---------- scene 3-5: the mark, the method, the programmes, the end card ----------
+const L3 = $('L3'), markG = $('mark'), handSolo = $('handSolo');
+const petals = {};
+['teal', 'amber', 'coral', 'purple'].forEach(key => {
+  const g = sv('g', {}, markG); sv('path', { d: MARK[key], fill: PCOL[key], stroke: PCOL[key] }, g);
+  const ig = sv('g', {}, g); if (key !== 'teal') iconPaths(ig, key);
+  petals[key] = { g, ig };
+});
+iconPaths(handSolo, 'teal');
+MARK.word.forEach(d => sv('path', { d, fill: '#243c5a' }, $('word')));
+const wordClipRect = $('wordClipRect');
+
+const eyebrow = el('div', 'eyebrow', L3, 'השיטה שלנו');
+const HEAD = ['אנחנו עוזרים להבין', 'מה בדיוק מקשה', 'על הילד להתמודד'];
+const headWords = [];
+let hl;
+HEAD.forEach((txt, j) => {
+  const [d, ws] = line(L3, 'head', txt); d.style.top = (1210 + j * 104) + 'px';
+  if (j === 1) { d.style.width = 'auto'; d.style.left = '540px'; d.style.transform = 'translateX(-50%)'; d.style.isolation = 'isolate'; hl = el('span', 'hl', d); }
+  headWords.push(...ws);
+});
+
+const [, leadWords] = line(L3, 'lead', 'שתי דרכים להתחיל');
+const cards = el('div', 'cards', L3);
+function cardIcon(card, key) {
+  const svg = sv('svg', { viewBox: '0 0 1 1' }, null); card.prepend(svg);
+  const [cx, cy] = PC[key]; svg.setAttribute('viewBox', `${cx - 37} ${cy - 37} 74 74`);
+  sv('path', { d: MARK[key], fill: PCOL[key], stroke: PCOL[key] }, svg); iconPaths(sv('g', {}, svg), key); return svg;
+}
+const card1 = el('div', 'card', cards, '<div><h2>אבחון וטיפול פרטניים</h2><p>מפגש אחד-על-אחד ותוכנית טיפול שנבנית סביב הילד</p></div>');
+cardIcon(card1, 'teal');
+const card2 = el('div', 'card', cards, '<div><h2>פעילויות קבוצתיות התפתחותיות</h2><div class="chips"><span class="lbl">גילאי</span><span class="chip">5–7</span><span class="chip">8–10</span><span class="chip">11–13</span></div><p>עד 8 ילדים בקבוצה</p></div>');
+cardIcon(card2, 'purple');
+const chips = [...card2.querySelectorAll('.chip')], card2p = card2.querySelector('p');
+
+const [, tagWords] = line(L3, 'tag', 'ויסות חושי לילדים בכרמיאל');
+const cta = el('div', 'cta', L3, `<svg viewBox="0 0 24 24"><path fill="white" d="${WA}"/></svg><span>שלחו הודעה בוואטסאפ</span>`);
+const [phoneLine] = line(L3, 'phone', ''); const phoneTxt = el('span', '', phoneLine), caret = el('span', 'caret', phoneLine);
+const [urlLine] = line(L3, 'url', 'sensorika.co.il');
+const PHONE = '054-454-8600';
+
+// mark position: centre (x, y) and scale (px per logo unit), through the scenes
+const LOCK_S = 2.18, LOCK_X = 540 - 395 * LOCK_S / 2, LOCK_Y = 740 - 143 * LOCK_S / 2;
+const mX = kf([[b(16), 540], [b(16.9), 540], [b(19.6), 540], [b(20.5), LOCK_X + 75 * LOCK_S]]);
+const mY = kf([[b(16), 690], [b(16.9), 300], [b(19.6), 300], [b(20.5), 740]]);
+const mS = kf([[b(16), 3.8], [b(16.9), 1.5], [b(19.6), 1.5], [b(20.5), LOCK_S]]);
+
+// ---------- grain: seeded tiles, drawn once ----------
+const grainCtx = $('grain').getContext('2d'), grainTiles = [];
+{ const R = rng(7); for (let i = 0; i < 4; i++) { const im = grainCtx.createImageData(540, 960); for (let j = 0; j < im.data.length; j += 4) { const v = R() * 255; im.data[j] = im.data[j + 1] = im.data[j + 2] = v; im.data[j + 3] = 255; } grainTiles.push(im); } }
+let lastGrain = -1;
+
+// ---------- seek(t): every element, from t alone ----------
+window.seek = function (t) {
+  t = Math.max(0, Math.min(VIDEO.duration - 1e-6, t));
+
+  // layer visibility
+  show(L1, t < b(6) + 0.3);
+  FLOODS.forEach(f => { show(f.svg, t > f.T - 0.33 && t < b(12) + 0.05); if (t > f.T - 0.33) drawFlood(f, t); });
+  SIGNS.forEach((S, i) => show(S.layer, t >= S.T && t < b(12) + 0.05));
+  show(L3, t >= b(12));
+
+  // scene 1
+  if (t < b(6) + 0.3) {
+    s1a.forEach((w, i) => put(w, { y: (1 - spring(t - 0.05 - i * B / 4, 18, 0.7)) * 40, o: clamp((t - 0.05 - i * B / 4) * 8) }));
+    const slam = (w, t0) => { const p = spring(t - t0, 15, 0.55); return { s: lerp(1.6, 1, p), o: clamp((t - t0) * 10) }; };
+    const dim = seg(t, b(3.4), b(4));
+    put(s1bWord, { ...slam(s1bWord, b(1)), y: -lerp(0, 10, dim) });
+    s1bWord.style.color = `color-mix(in oklch, var(--ink-900) ${lerp(100, 30, dim)}%, var(--teal-50))`;
+    strikePath.setAttribute('stroke-dashoffset', 1 - easeOut(seg(t, b(3), b(3) + 0.32)));
+    strike.style.opacity = t > b(3) ? 1 : 0;
+    s1c.forEach((w, i) => put(w, { y: (1 - spring(t - b(4) - i * B / 4, 18, 0.7)) * 40, o: clamp((t - b(4) - i * B / 4) * 8) }));
+    const d = slam(s1d[0], b(5)); s1d.forEach(w => put(w, { ...d, s: d.s * (1 + 0.04 * Math.sin(seg(t, b(5.6), b(6)) * Math.PI)) }));
+  }
+
+  // scene 2
+  SIGNS.forEach((S, i) => {
+    if (!(t >= S.T && t < b(12) + 0.05)) return;
+    const lt = t - S.T;
+    // kicker: animates in on the first sign, then is simply there (it sits in the same place on all three)
+    S.kick.forEach((w, j) => put(w, i === 0 ? { y: (1 - spring(lt - 0.1 - j * 0.08, 16, 0.7)) * 40, o: clamp((lt - 0.1 - j * 0.08) * 8) } : {}));
+    const outT = i === 2 ? b(11.5) : Infinity;
+    rise(S.words, t, S.T + 0.25, { out: outT });
+    // icon: pops in, moves in its own way, ducks before the next flood leaves from it
+    const pop = spring(lt - 0.05, 13, 0.55), duck = i < 2 ? 1 - 0.18 * Math.sin(seg(t, S.T + 2 * B - 0.4, S.T + 2 * B) * Math.PI) : 1;
+    let r = 0, s = ICON_BIG * pop * duck;
+    if (S.key === 'purple') r = -lt * 140 + (1 - pop) * 90;
+    if (S.key === 'coral') s *= 1 + 0.05 * Math.exp(-((lt % B) * 9));
+    if (S.icon) drawIconBig(S.icon, S.key, 540, 820, s, r);
+    S.rings.forEach((c, j) => {
+      const on = S.key === 'coral', ph = ((lt - 0.3 - j * B / 2) % (B * 1.5) + B * 1.5) % (B * 1.5) / (B * 1.5);
+      c.setAttribute('r', 230 + ph * 220); c.setAttribute('opacity', on && lt > 0.3 + j * B / 2 ? (1 - ph) * 0.55 : 0);
+    });
+  });
+
+  // the hand: big in the teal sign, then it rides the shrinking petal into the mark
+  if (t >= b(10)) {
+    const lt = t - b(10), pop = spring(lt - 0.05, 13, 0.55);
+    const wave = 12 * Math.sin(lt * 7) * (1 - seg(t, b(12), b(12) + 0.4));
+    const m = spring(t - b(12), 9, 0.85);
+    const [hx, hy] = PC.teal;
+    const tx = mX(t) + (hx - 75) * mS(t), ty = mY(t) + (hy - 71.5) * mS(t);
+    drawIconBig(handSolo, 'teal', lerp(540, tx, m), lerp(820, ty, m), lerp(ICON_BIG * pop, mS(t), m), wave);
+    show(handSolo, true);
+  } else show(handSolo, false);
+
+  if (t >= b(12)) {
+    const x = mX(t), y = mY(t), s = mS(t);
+    markG.setAttribute('transform', `translate(${x} ${y}) scale(${s}) translate(-75 -71.5)`);
+    handSolo.style.opacity = 1;
+    // teal: the flood shrinks back to a petal
+    const kt = lerp(28, 1, spring(t - b(12), 9, 0.85));
+    const pt = (key, k, r = 0) => { const [cx, cy] = PC[key]; petals[key].g.setAttribute('transform', `translate(${cx} ${cy}) rotate(${r}) scale(${k}) translate(${-cx} ${-cy})`); };
+    pt('teal', Math.max(0, kt));
+    [['amber', b(12.5)], ['coral', b(13)], ['purple', b(13.5)]].forEach(([key, t0], i) => {
+      const p = spring(t - t0, 15, 0.55), bump = t > b(20) ? 1 + 0.06 * Math.exp(-((t - b(22) - i * 0.12) ** 2) * 60) : 1;
+      pt(key, Math.max(0, p) * bump, (1 - p) * -40);
+    });
+
+    // method headline
+    const vis3 = t < b(17);
+    show(eyebrow, vis3);
+    if (vis3) {
+      const ep = spring(t - b(14), 15, 0.6), eo = easeOut(seg(t, b(16), b(16) + 0.3));
+      eyebrow.style.transform = `translate(-50%, ${(1 - ep) * 40 - eo * 80}px) scale(${lerp(0.8, 1, ep)})`; eyebrow.style.opacity = clamp((t - b(14)) * 8) * (1 - eo);
+      rise(headWords, t, b(14.5), { step: B / 4, out: b(16) });
+      hl.style.transform = `scaleX(${easeOut(seg(t, b(15.5), b(15.5) + 0.35))})`;
+      hl.style.opacity = 1 - easeOut(seg(t, b(16), b(16) + 0.3));
+    }
+    headWords.forEach(w => show(w, vis3));
+
+    // programmes
+    const vis4 = t >= b(16) && t < b(20.5);
+    show(cards, vis4); leadWords.forEach(w => show(w, vis4));
+    if (vis4) {
+      rise(leadWords, t, b(16.5), { out: b(19.5) });
+      [[card1, b(17)], [card2, b(18)]].forEach(([c, t0], i) => {
+        const p = spring(t - t0, 12, 0.7), q = ease(seg(t, b(19.5) + i * 0.08, b(19.5) + i * 0.08 + 0.45));
+        put(c, { y: (1 - p) * 260 + q * 900, o: clamp((t - t0) * 6), s: lerp(0.94, 1, p), r: (1 - p) * (i ? -2 : 2) });
+      });
+      chips.forEach((c, i) => { const p = spring(t - b(18.75) - i * B / 4, 18, 0.5); put(c, { s: p, o: clamp(p * 3) }); });
+      put(card2p, { o: clamp((t - b(19.25)) * 5), y: (1 - spring(t - b(19.25), 16, 0.7)) * 20 });
+    }
+
+    // end card
+    const vis5 = t >= b(20);
+    wordClipRect.setAttribute('width', 250 * easeOut(seg(t, b(20), b(20) + 0.55)));
+    $('word').setAttribute('transform', `translate(${LOCK_X + lerp(-30, 0, easeOut(seg(t, b(20), b(20) + 0.6)))} ${LOCK_Y}) scale(${LOCK_S})`);
+    show($('word'), vis5);
+    [tagWords, [cta], [phoneLine], [urlLine]].flat().forEach(e => show(e, vis5));
+    if (vis5) {
+      rise(tagWords, t, b(20.5), { dy: 50 });
+      const cp = spring(t - b(21), 13, 0.55);
+      cta.style.transform = `translate(-50%, ${(1 - cp) * 60}px) scale(${lerp(0.7, 1, cp)})`; cta.style.opacity = clamp((t - b(21)) * 8);
+      const n = Math.floor(clamp((t - b(21.75)) / (B * 1.2)) * PHONE.length);
+      phoneTxt.textContent = PHONE.slice(0, n);
+      caret.style.opacity = t > b(21.75) && (n < PHONE.length || Math.floor((t - b(21.75)) * 2.4) % 2 === 0) ? 1 : 0;
+      put(urlLine, { o: clamp((t - b(22.75)) * 5), y: (1 - spring(t - b(22.75), 16, 0.7)) * 24 });
+    }
+  }
+
+  // grain (24 fps cycle)
+  const gi = Math.floor(t * 24) % 4;
+  if (gi !== lastGrain) { grainCtx.putImageData(grainTiles[gi], 0, 0); lastGrain = gi; }
+};
+
+// ---------- sound: 96 BPM, warm marimba + pad, soft kick from the first flood ----------
+window.buildAudio = async function (ctx) {
+  const R = rng(11), sr = ctx.sampleRate;
+  const noise = ctx.createBuffer(1, sr * 2, sr); { const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = R() * 2 - 1; }
+  const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 3; comp.connect(ctx.destination);
+  const music = ctx.createGain(); music.gain.value = 0.55; music.connect(comp);
+  const fx = ctx.createGain(); fx.gain.value = 0.9; fx.connect(comp);
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  const env = (g, t, a, peak, d) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); };
+  const osc = (type, f, t, dur, out, peak, a = 0.005) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); env(g, t, a, peak, dur); o.connect(g).connect(out); o.start(t); o.stop(t + a + dur + 0.05); return o; };
+  const nz = (t, dur, out, peak, type, f, q = 1, a = 0.005) => { const s = ctx.createBufferSource(); s.buffer = noise; const fl = ctx.createBiquadFilter(); fl.type = type; fl.frequency.setValueAtTime(f, t); fl.Q.value = q; const g = ctx.createGain(); env(g, t, a, peak, dur); s.connect(fl).connect(g).connect(out); s.start(t, R()); s.stop(t + a + dur + 0.05); return fl; };
+
+  const marimba = (t, m, v = 0.18) => { osc('sine', hz(m), t, 0.55, music, v); osc('sine', hz(m) * 4, t, 0.07, music, v * 0.35); };
+  const pad = (t, ms, dur) => ms.forEach(m => { [-6, 6].forEach(c => { const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.value = hz(m); o.detune.value = c; f.type = 'lowpass'; f.frequency.value = 900; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.022, t + 0.5); g.gain.setValueAtTime(0.022, t + dur - 0.4); g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.6); o.connect(f).connect(g).connect(music); o.start(t); o.stop(t + dur + 0.7); }); });
+  const kick = (t, v = 0.7) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.14); env(g, t, 0.003, v, 0.32); o.connect(g).connect(music); o.start(t); o.stop(t + 0.4); };
+  const shaker = t => nz(t, 0.05, music, 0.07, 'highpass', 6500);
+  const pop = (t, v = 0.28) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(780, t); o.frequency.exponentialRampToValueAtTime(240, t + 0.08); env(g, t, 0.002, v, 0.1); o.connect(g).connect(fx); o.start(t); o.stop(t + 0.15); };
+  const blip = (t, f = 1400, v = 0.05) => osc('sine', f, t, 0.035, fx, v, 0.002);
+  const whoosh = (t0, t1, v = 0.22, up = true) => { const fl = nz(t0, t1 - t0, fx, v, 'bandpass', up ? 300 : 3200, 1.4, (t1 - t0) * 0.75); fl.frequency.exponentialRampToValueAtTime(up ? 3200 : 300, t1); };
+  const impact = (t, v = 0.5) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(90, t); o.frequency.exponentialRampToValueAtTime(38, t + 0.4); env(g, t, 0.004, v, 0.5); o.connect(g).connect(fx); o.start(t); o.stop(t + 0.6); nz(t, 0.18, fx, 0.12, 'lowpass', 1800); };
+  const bell = (t, m, v = 0.16, d = 2.4) => [[1, 1], [2.76, 0.35], [5.4, 0.12]].forEach(([k, a]) => osc('sine', hz(m) * k, t, d / k, fx, v * a, 0.004));
+
+  // chords per bar (D major): D, Bm, G, A, Bm-G, D
+  const BARS = [[62, 66, 69, 73], [59, 62, 66, 69], [55, 59, 62, 66], [57, 61, 64, 69], [59, 62, 66, 71], [62, 66, 69, 74]];
+  const ROOTS = [38, 35, 31, 33, 35, 38];
+  BARS.forEach((ch, bar) => {
+    const t0 = bar * 4 * B;
+    pad(t0, ch.slice(0, 3).map(m => m - 12), 4 * B);
+    const pattern = [0, 1, 2, 3, 2, 1, 3, 2];
+    pattern.forEach((k, i) => { const t = t0 + i * B / 2; if (bar === 5 && i > 3) return; marimba(t, ch[k] + 12, i % 2 ? 0.09 : 0.14); });
+    if (bar >= 1 && bar <= 4) [0, 2].forEach(beat => osc('sine', hz(ROOTS[bar]), t0 + beat * B, 0.5, music, 0.22, 0.01));
+  });
+  for (let n = 6; n < 20; n++) { kick(b(n), n % 4 === 0 ? 0.8 : 0.6); shaker(b(n) + B / 2); if (n % 2) shaker(b(n) + B * 0.75); }
+  kick(b(20), 0.9);
+
+  // effects on the visual hits
+  [0, 1, 2, 3].forEach(i => blip(0.05 + i * B / 4, 1300 + i * 80));
+  pop(b(1), 0.34); impact(b(1), 0.25);
+  nz(b(3), 0.3, fx, 0.12, 'bandpass', 2200, 3, 0.01);                    // the strike scribble
+  [0, 1].forEach(i => blip(b(4) + i * B / 4, 1300 + i * 80));
+  pop(b(5), 0.34); impact(b(5), 0.25);
+  whoosh(b(5), b(6), 0.15);                                             // riser into the first flood
+  FLOODS.forEach(f => { whoosh(f.T - 0.45, f.T, 0.2); impact(f.T, 0.45); pop(f.T + 0.08, 0.2); });
+  SIGNS.forEach(S => S.words.forEach((_, i) => blip(S.T + 0.25 + i * B / 4, 1500 - i * 60, 0.035)));
+  whoosh(b(12), b(12) + 0.5, 0.18, false);
+  [12.5, 13, 13.5].forEach((n, i) => pop(b(n), 0.24 + i * 0.03));
+  headWords.forEach((_, i) => blip(b(14.5) + i * B / 4, 1200 + (i % 3) * 120, 0.03));
+  nz(b(15.5), 0.3, fx, 0.08, 'bandpass', 1600, 2, 0.05);                  // marker swipe
+  whoosh(b(16) - 0.3, b(16) + 0.1, 0.15);
+  pop(b(17), 0.22); pop(b(18), 0.22);
+  [0, 1, 2].forEach(i => pop(b(18.75) + i * B / 4, 0.16));
+  whoosh(b(19.5) - 0.1, b(20), 0.2);
+  bell(b(20), 74, 0.18); bell(b(20) + 0.01, 81, 0.08);
+  pop(b(21), 0.25);
+  for (let i = 0; i < PHONE.length; i++) blip(b(21.75) + (i + 0.5) * (B * 1.2) / PHONE.length, 1800 + (i % 4) * 90, 0.04);
+  bell(b(23), 86, 0.07, 3);
+};
+
+// ---------- preview: scale to fit, play with sound, scrub ----------
+const stage = $('stage');
+if (RENDER) $('ui').remove();
+else {
+  const fit = () => { const k = Math.min(innerWidth / 1080, (innerHeight - 52) / 1920); stage.style.transform = `scale(${k})`; stage.style.left = (innerWidth - 1080 * k) / 2 + 'px'; };
+  addEventListener('resize', fit); fit();
+  let buf, ac, src, startAt = 0, offset = 0, playing = false;
+  async function play() {
+    ac ??= new AudioContext();
+    if (!buf) { const off = new OfflineAudioContext(2, Math.ceil(48000 * VIDEO.duration), 48000); await buildAudio(off); buf = await off.startRendering(); }
+    src = ac.createBufferSource(); src.buffer = buf; src.connect(ac.destination);
+    src.start(0, offset % VIDEO.duration); startAt = ac.currentTime; playing = true; $('play').textContent = '❚❚ pause';
+  }
+  function pause() { if (!playing) return; offset = now(); src.stop(); playing = false; $('play').textContent = '▶ play'; }
+  function now() { return playing ? (offset + ac.currentTime - startAt) % VIDEO.duration : offset; }
+  $('play').onclick = () => playing ? pause() : play();
+  $('scrub').oninput = e => { const was = playing; pause(); offset = +e.target.value; if (was) play(); };
+  (function loop() { const t = now(); seek(t); $('scrub').value = t; $('tc').textContent = t.toFixed(2); requestAnimationFrame(loop); })();
+}
+seek(0);
+</script>
+</body>
+</html>

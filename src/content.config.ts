@@ -289,8 +289,9 @@ const pages = defineCollection({
        * backwards.
        */
       /**
-       * The home lockup: the wordmark, and an optional line under it
-       * that says what the clinic is and where. Both are the h1.
+       * The home lockup: the wordmark, and an optional tagline that says
+       * what the clinic is and where. Both are the h1; the tagline is
+       * read by search engines and screen readers but not displayed.
        */
       brand: z.object({ word: z.string(), tagline: z.string().optional() }).optional(),
       description: z.string(),
